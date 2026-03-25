@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>웹 명함 - 김태헌</title>
+  <style>
+    :root{
+      --bg1:#0c4a6e;
+      --bg2:#4c1d95;
+      --card:#0b1220cc;
+      --stroke:#ffffff22;
+      --text:#eaf2ff;
+      --muted:#b7c3e6;
+      --accent:#22d3ee;
+      --accent2:#a78bfa;
+      --in:#0a66c2;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      min-height:100vh;
+      display:grid;
+      place-items:center;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 20% 15%, rgba(34,211,238,.2), transparent 55%),
+        radial-gradient(700px 400px at 80% 30%, rgba(167,139,250,.18), transparent 60%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      padding:24px;
+    }
+
+    .wrap{
+      width:min(980px, 100%);
+      display:grid;
+      grid-template-columns: 360px 1fr;
+      gap:22px;
+      align-items:stretch;
+    }
+
+    @media (max-width: 820px){
+      .wrap{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)) , var(--card);
+      border:1px solid var(--stroke);
+      border-radius:18px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.25);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .left{
+      padding:22px;
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+      justify-content:center;
+    }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.07);
+      border:1px solid var(--stroke);
+      width:fit-content;
+    }
+
+    .dot{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 6px rgba(34,211,238,.18);
+      flex:0 0 auto;
+    }
+
+    .avatar{
+      width:100%;
+      aspect-ratio:1/1;
+      border-radius:16px;
+      border:1px solid var(--stroke);
+      background: radial-gradient(ellipse at 50% 30%, rgba(34,211,238,.12), rgba(255,255,255,.03));
+      display:grid;
+      place-items:center;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .avatar::after{
+      content:"";
+      position:absolute;
+      inset:-40%;
+      background: radial-gradient(circle at 30% 20%, rgba(167,139,250,.25), transparent 45%);
+      transform: rotate(20deg);
+      pointer-events:none;
+    }
+
+    .right{
+      padding:26px;
+      display:flex;
+      flex-direction:column;
+      gap:14px;
+    }
+
+    h1{
+      font-size:34px;
+      line-height:1.1;
+      margin:0;
+      letter-spacing:-0.03em;
+    }
+
+    .titleRow{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:16px;
+      flex-wrap:wrap;
+    }
+
+    .job{
+      color:var(--accent2);
+      font-weight:700;
+      margin-top:6px;
+      font-size:18px;
+    }
+
+    .sub{
+      color:var(--muted);
+      margin:0;
+      font-size:15px;
+      line-height:1.65;
+    }
+
+    .infoGrid{
+      margin-top:6px;
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:10px;
+    }
+
+    .infoItem{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding:12px 14px;
+      background: rgba(255,255,255,.05);
+      border:1px solid var(--stroke);
+      border-radius:14px;
+    }
+
+    .label{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      color:var(--muted);
+      font-size:13px;
+      letter-spacing:.02em;
+    }
+
+    .value{
+      font-weight:700;
+      font-size:14px;
+      word-break:break-word;
+    }
+
+    .btn{
+      cursor:pointer;
+      border:none;
+      padding:10px 12px;
+      border-radius:12px;
+      background: rgba(34,197,94,.18);
+      color:#d6ffe6;
+      font-weight:700;
+      border:1px solid rgba(34,197,94,.35);
+      transition: transform .08s ease, background .15s ease;
+      flex:0 0 auto;
+      user-select:none;
+    }
+    .btn:active{ transform: translateY(1px); }
+    .btn:hover{ background: rgba(34,197,94,.26); }
+
+    .btnIn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      width:100%;
+      padding:12px 14px;
+      border-radius:14px;
+      font-weight:800;
+      font-size:14px;
+      text-decoration:none;
+      color:#e8f4ff;
+      background: linear-gradient(180deg, rgba(10,102,194,.45), rgba(10,102,194,.28));
+      border:1px solid rgba(10,102,194,.55);
+      box-shadow: 0 10px 28px rgba(10,102,194,.18);
+      transition: transform .08s ease, filter .15s ease, border-color .15s ease;
+    }
+    .btnIn:hover{ filter: brightness(1.08); border-color: rgba(10,102,194,.75); }
+    .btnIn:active{ transform: translateY(1px); }
+    .btnIn svg{ flex-shrink:0; opacity:.95; }
+
+    .btnYt{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      width:100%;
+      padding:12px 14px;
+      border-radius:14px;
+      font-weight:800;
+      font-size:14px;
+      text-decoration:none;
+      color:#fff;
+      background: linear-gradient(180deg, rgba(255,59,48,.55), rgba(180,20,20,.32));
+      border:1px solid rgba(255,120,120,.5);
+      box-shadow: 0 10px 28px rgba(255,0,0,.12);
+      transition: transform .08s ease, filter .15s ease, border-color .15s ease;
+    }
+    .btnYt:hover{ filter: brightness(1.08); border-color: rgba(255,160,160,.7); }
+    .btnYt:active{ transform: translateY(1px); }
+    .btnYt svg{ flex-shrink:0; opacity:.95; }
+
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom:22px;
+      transform:translateX(-50%);
+      padding:12px 14px;
+      background: rgba(10, 18, 32, .85);
+      border:1px solid rgba(255,255,255,.18);
+      border-radius:14px;
+      color:var(--text);
+      box-shadow: 0 12px 30px rgba(0,0,0,.35);
+      opacity:0;
+      pointer-events:none;
+      transition: opacity .18s ease, transform .18s ease;
+      font-weight:700;
+      max-width: calc(100vw - 28px);
+      text-align:center;
+    }
+    .toast.show{
+      opacity:1;
+      transform: translateX(-50%) translateY(-4px);
+    }
+
+    .footerHint{
+      margin-top:auto;
+      color: rgba(234,242,255,.75);
+      font-size:12px;
+      line-height:1.5;
+      border-top: 1px dashed rgba(255,255,255,.18);
+      padding-top:12px;
+    }
+
+    .svgWrap svg{ display:block; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card left">
+      <div class="badge" aria-label="SideOnAI">
+        <span class="dot"></span>
+        <span style="font-weight:800; letter-spacing:-0.01em;">SideOnAI</span>
+      </div>
+
+      <div class="avatar svgWrap" aria-label="캐릭터 초상(일러스트)">
+        <svg width="260" height="260" viewBox="0 0 260 260" role="img" aria-label="멋진 스타일의 캐릭터 초상">
+          <defs>
+            <linearGradient id="skinCool" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#f3d9c8"/>
+              <stop offset="1" stop-color="#e8c4ae"/>
+            </linearGradient>
+            <linearGradient id="hairCool" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0f172a"/>
+              <stop offset=".55" stop-color="#1e293b"/>
+              <stop offset="1" stop-color="#020617"/>
+            </linearGradient>
+            <linearGradient id="hairHi" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="rgba(34,211,238,0)"/>
+              <stop offset=".5" stop-color="rgba(34,211,238,.55)"/>
+              <stop offset="1" stop-color="rgba(34,211,238,0)"/>
+            </linearGradient>
+            <radialGradient id="rim" cx="50%" cy="35%" r="65%">
+              <stop offset="0" stop-color="rgba(34,211,238,.35)"/>
+              <stop offset=".55" stop-color="rgba(167,139,250,.12)"/>
+              <stop offset="1" stop-color="rgba(0,0,0,0)"/>
+            </radialGradient>
+            <filter id="dropCool" x="-25%" y="-25%" width="150%" height="150%">
+              <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="rgba(0,0,0,.45)"/>
+            </filter>
+          </defs>
+
+          <circle cx="130" cy="132" r="108" fill="rgba(255,255,255,.05)" stroke="rgba(34,211,238,.22)"/>
+          <circle cx="130" cy="132" r="102" fill="url(#rim)" opacity=".9"/>
+
+          <!-- 목·셔츠 -->
+          <path d="M78,210 C92,188 168,188 182,210 L182,260 L78,260 Z"
+                fill="#0b1220" stroke="rgba(255,255,255,.12)" stroke-width="1.5"/>
+          <path d="M98,200 C110,192 150,192 162,200 L158,260 L102,260 Z"
+                fill="#111827" opacity=".95"/>
+          <path d="M118,198 L142,198 L138,220 L122,220 Z" fill="rgba(34,211,238,.15)"/>
+
+          <!-- 머리 뒤 볼륨 -->
+          <path filter="url(#dropCool)"
+                d="M52,118
+                   C48,52 118,28 168,42
+                   C218,56 228,108 220,148
+                   C214,178 198,198 186,202
+                   C182,150 160,118 130,118
+                   C100,118 78,150 74,202
+                   C62,192 48,162 52,118Z"
+                fill="url(#hairCool)" stroke="rgba(255,255,255,.1)" stroke-width="1.5"/>
+          <path d="M78,95 C110,58 168,58 198,92 C205,102 208,118 206,132"
+                fill="none" stroke="url(#hairHi)" stroke-width="10" stroke-linecap="round" opacity=".85"/>
+
+          <!-- 얼굴: 각진 턱 -->
+          <path d="M82,118
+                   L78,158 C80,188 98,208 130,212
+                   C162,208 180,188 182,158
+                   L178,118
+                   C176,88 158,70 130,70
+                   C102,70 84,88 82,118Z"
+                fill="url(#skinCool)" stroke="rgba(255,255,255,.2)" stroke-width="1.5"/>
+
+          <!-- 귀 -->
+          <path d="M76,138 C68,132 66,152 74,162" fill="none" stroke="rgba(232,196,174,.9)" stroke-width="4" stroke-linecap="round"/>
+          <path d="M184,138 C192,132 194,152 186,162" fill="none" stroke="rgba(232,196,174,.9)" stroke-width="4" stroke-linecap="round"/>
+
+          <!-- 눈썹 -->
+          <path d="M92,128 L122,122" stroke="#0b1220" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+          <path d="M138,122 L168,128" stroke="#0b1220" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+
+          <!-- 안경 -->
+          <g fill="none" stroke="rgba(226,232,240,.85)" stroke-width="2.5">
+            <rect x="88" y="134" width="38" height="28" rx="8" ry="8" fill="rgba(15,23,42,.12)"/>
+            <rect x="134" y="134" width="38" height="28" rx="8" ry="8" fill="rgba(15,23,42,.12)"/>
+            <path d="M126,148 L134,148" stroke-linecap="round"/>
+            <path d="M76,142 C84,138 84,158 76,154" opacity=".6"/>
+            <path d="M184,142 C176,138 176,158 184,154" opacity=".6"/>
+          </g>
+
+          <!-- 눈 -->
+          <g>
+            <path d="M98,148 C104,142 114,142 120,148 C114,154 104,154 98,148Z" fill="#0b1220"/>
+            <path d="M140,148 C146,142 156,142 162,148 C156,154 146,154 140,148Z" fill="#0b1220"/>
+            <circle cx="112" cy="148" r="3" fill="#22d3ee" opacity=".9"/>
+            <circle cx="154" cy="148" r="3" fill="#22d3ee" opacity=".9"/>
+            <circle cx="114" cy="146" r="1.4" fill="#fff" opacity=".85"/>
+            <circle cx="156" cy="146" r="1.4" fill="#fff" opacity=".85"/>
+          </g>
+
+          <!-- 코 -->
+          <path d="M128,158 L126,170 L134,170" fill="none" stroke="rgba(15,23,42,.28)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- 입: 여유 있는 미소 -->
+          <path d="M112,186 C122,194 138,194 148,186" fill="none" stroke="rgba(15,23,42,.55)" stroke-width="3.5" stroke-linecap="round"/>
+
+          <!-- 턱수염 음영(짧은 스타일) -->
+          <g opacity=".35" fill="#0b1220">
+            <circle cx="108" cy="198" r="1.6"/><circle cx="118" cy="202" r="1.4"/><circle cx="130" cy="204" r="1.5"/>
+            <circle cx="142" cy="202" r="1.4"/><circle cx="152" cy="198" r="1.6"/>
+          </g>
+
+          <!-- 앞머리/스윕 -->
+          <path d="M70,108 C90,72 170,72 192,108 C188,96 168,88 130,88 C92,88 72,96 70,108Z"
+                fill="url(#hairCool)" opacity=".92"/>
+          <path d="M92,96 C108,84 152,84 168,96 C154,102 106,102 92,96Z" fill="rgba(34,211,238,.12)"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="card right" aria-label="명함 정보">
+      <div class="titleRow">
+        <div>
+          <h1 id="name">김태헌</h1>
+          <div class="job" id="job">SideOnAI 대표</div>
+        </div>
+      </div>
+
+      <p class="sub" id="oneLine">“AI와 함께 놀고 있습니다. 같이 노실 분?”</p>
+
+      <div class="infoGrid">
+        <div class="infoItem">
+          <div class="label">
+            <span style="font-size:16px; line-height:1;">✉️</span>
+            <span>이메일</span>
+          </div>
+          <div class="value" id="email">th@sideonai.com</div>
+          <button class="btn" data-copy="email" type="button">복사</button>
+        </div>
+
+        <div class="infoItem">
+          <div class="label">
+            <span style="font-size:16px; line-height:1;">📞</span>
+            <span>전화번호</span>
+          </div>
+          <div class="value" id="phone">010-1111-1111</div>
+          <button class="btn" data-copy="phone" type="button">복사</button>
+        </div>
+      </div>
+
+      <a id="linkedin" class="btnIn" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+        LinkedIn 프로필
+      </a>
+
+      <a id="youtube" class="btnYt" href="https://www.youtube.com/@ai-study" target="_blank" rel="noopener noreferrer">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+        </svg>
+        YouTube 채널
+      </a>
+
+      <div class="footerHint">
+        이메일·전화번호 옆 <strong>복사</strong> 버튼으로 클립보드에 담을 수 있어요. LinkedIn·YouTube는 새 탭에서 열립니다.
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const toast = document.getElementById('toast');
+
+    function showToast(message){
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove('show'), 1600);
+    }
+
+    async function copyText(text){
+      try{
+        await navigator.clipboard.writeText(text);
+        return true;
+      }catch(e){
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      }
+    }
+
+    document.querySelectorAll('[data-copy]').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        const key = btn.getAttribute('data-copy');
+        const text = document.getElementById(key).textContent.trim();
+        const ok = await copyText(text);
+        showToast(ok ? '클립보드에 복사했어요!' : '복사에 실패했어요. 브라우저 권한을 확인해 주세요.');
+      });
+    });
+
+    const data = {
+      name: "김태헌",
+      job: "SideOnAI 대표",
+      oneLine: "AI와 함께 놀고 있습니다. 같이 노실 분?",
+      email: "th@sideonai.com",
+      phone: "010-1111-1111",
+      linkedin: "https://www.linkedin.com/",
+      youtube: "https://www.youtube.com/@ai-study"
+    };
+
+    document.getElementById('name').textContent = data.name;
+    document.getElementById('job').textContent = data.job;
+    document.getElementById('oneLine').textContent = "\u201C" + data.oneLine + "\u201D";
+    document.getElementById('email').textContent = data.email;
+    document.getElementById('phone').textContent = data.phone;
+    document.getElementById('linkedin').href = data.linkedin;
+    document.getElementById('youtube').href = data.youtube;
+  </script>
+</body>
+</html>
